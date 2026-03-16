@@ -21,6 +21,37 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  transition: background 0.4s ease;
+}
+
+body.theme-dark {
+  background:
+    radial-gradient(
+      circle at 10% 12%,
+      rgba(255, 219, 181, 0.28),
+      transparent 26%
+    ),
+    linear-gradient(90deg, #6c6f72 0%, #55585d 38%, #5b5e63 100%);
+}
+
+body.theme-blue {
+  background:
+    radial-gradient(
+      circle at 13% 12%,
+      rgba(255, 255, 255, 0.22),
+      transparent 23%
+    ),
+    linear-gradient(90deg, #6ca8f4 0%, #407fd1 36%, #376fb2 100%);
+}
+
+body.theme-snow {
+  background:
+    radial-gradient(
+      circle at 14% 12%,
+      rgba(255, 255, 255, 0.25),
+      transparent 24%
+    ),
+    linear-gradient(90deg, #8db6e8 0%, #5a8fd1 38%, #3e6fae 100%);
 }
 
 .wrapper {
@@ -73,7 +104,7 @@ body {
 .search {
   position: absolute;
   left: 50%;
-  top: 240px;
+  top: 64px;
   transform: translateX(-50%);
   width: 350px;
   height: 40px;
@@ -120,6 +151,11 @@ body {
   justify-content: flex-start;
   align-items: center;
   padding-top: 36px;
+}
+
+/* Center info for dark-themed cards (cloudy/misty/etc) */
+.weather-card.theme-dark .right-side {
+  justify-content: center;
 }
 
 .info {
@@ -652,4 +688,205 @@ body {
   height: 68px;
   border-radius: 999px;
   margin: 0 auto;
+}
+
+.sun-icon {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  margin-left: 10px;
+}
+
+.sun-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 88px;
+  height: 88px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffd95a 0%, #f2c328 45%, #d99d07 100%);
+  box-shadow:
+    0 10px 20px rgba(169, 118, 0, 0.28),
+    inset -6px -8px 10px rgba(140, 90, 0, 0.14),
+    inset 8px 10px 12px rgba(255, 237, 170, 0.5);
+}
+
+.sun-ray {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 42px;
+  margin-left: -8px;
+  margin-top: -21px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f8d347 0%, #dfaa13 100%);
+  box-shadow:
+    0 4px 8px rgba(140, 94, 0, 0.2),
+    inset 0 2px 2px rgba(255, 241, 182, 0.45);
+  transform-origin: center center;
+}
+
+.r1 { transform: translate(-50%, -50%) rotate(0deg) translateY(-74px); }
+.r2 { transform: translate(-50%, -50%) rotate(45deg) translateY(-74px); }
+.r3 { transform: translate(-50%, -50%) rotate(90deg) translateY(-74px); }
+.r4 { transform: translate(-50%, -50%) rotate(135deg) translateY(-74px); }
+.r5 { transform: translate(-50%, -50%) rotate(180deg) translateY(-74px); }
+.r6 { transform: translate(-50%, -50%) rotate(225deg) translateY(-74px); }
+.r7 { transform: translate(-50%, -50%) rotate(270deg) translateY(-74px); }
+.r8 { transform: translate(-50%, -50%) rotate(315deg) translateY(-74px); }
+
+.mixed-art {
+  position: relative;
+  width: 250px;
+  height: 190px;
+}
+
+/* SUN */
+.sun-behind {
+  position: absolute;
+  left: 62px;
+  bottom: 74px;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffd96a 0%, #f4be2b 52%, #de9300 100%);
+  box-shadow:
+    0 8px 18px rgba(197, 124, 0, 0.24),
+    inset -5px -7px 10px rgba(140, 78, 0, 0.14),
+    inset 6px 8px 10px rgba(255, 236, 166, 0.5);
+  z-index: 1;
+}
+
+.sun-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffcb4d 0%, #ef9f13 100%);
+  box-shadow: 0 2px 4px rgba(150, 90, 0, 0.15);
+}
+
+/* visible dots only */
+.d1 { left: 50%; top: -10px; transform: translateX(-50%); } /* top */
+.d2 { right: -4px; top: 8px; }                                /* top-right */
+.d3 { right: -2px; top: 31px; }                             /* right */
+.d4 { display: none; }                                       /* hidden */
+.d5 { display: none; }                                       /* hidden */
+.d6 { left: -2px; bottom: 8px; }                              /* lower-left */
+.d7 { left: -12px; top: 31px; }                              /* left */
+.d8 { left: 1px; top: 1px; }                                 /* top-left */
+
+/* CLOUD */
+.storm-cloud {
+  position: absolute;
+  left: 78px;
+  bottom: 34px;
+  width: 136px;
+  height: 92px;
+  z-index: 3;
+}
+
+.cloud-main {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 136px;
+  height: 56px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fcfdff 0%, #e7edf3 100%);
+  box-shadow:
+    0 14px 18px rgba(69, 47, 24, 0.18),
+    inset -8px -10px 12px rgba(0, 0, 0, 0.05),
+    inset 8px 8px 12px rgba(255, 255, 255, 0.72);
+}
+
+.cloud-main::before,
+.cloud-main::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fcfdff 0%, #e7edf3 100%);
+}
+
+.cloud-main::before {
+  width: 64px;
+  height: 64px;
+  left: 8px;
+  bottom: 26px;
+  box-shadow: inset -6px -8px 10px rgba(0, 0, 0, 0.04);
+}
+
+.cloud-main::after {
+  width: 78px;
+  height: 78px;
+  right: 10px;
+  bottom: 20px;
+  box-shadow: inset -7px -9px 10px rgba(0, 0, 0, 0.04);
+}
+
+/* extra front puff */
+.storm-cloud::before {
+  content: "";
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  left: 36px;
+  bottom: 34px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffffff 0%, #eef2f7 100%);
+  z-index: 4;
+}
+
+/* RAIN */
+.rain-drop {
+  position: absolute;
+  width: 12px;
+  height: 17px;
+  z-index: 2;
+  background: linear-gradient(180deg, #8fd3ff 0%, #3f96ea 100%);
+  border-radius: 50% 50% 60% 60%;
+  transform: rotate(180deg);
+  box-shadow:
+    inset 2px 2px 3px rgba(255, 255, 255, 0.55),
+    0 2px 4px rgba(0, 0, 0, 0.1);
+  clip-path: polygon(
+    50% 0%,
+    72% 22%,
+    88% 48%,
+    82% 78%,
+    66% 96%,
+    34% 96%,
+    18% 78%,
+    12% 48%,
+    28% 22%
+  );
+}
+.rd1 {
+  left: 118px;
+  bottom: 24px;
+}
+
+.rd2 {
+  left: 140px;
+  bottom: 16px;
+}
+
+.rd3 {
+  left: 162px;
+  bottom: 22px;
+}
+
+/* LIGHTNING */
+.lightning {
+  position: absolute;
+  left: 96px;
+  bottom: 18px;
+  width: 18px;
+  height: 38px;
+  z-index: 2;
+  background: linear-gradient(180deg, #ffe33d 0%, #efbf00 100%);
+  clip-path: polygon(42% 0, 100% 0, 60% 42%, 88% 42%, 24% 100%, 40% 58%, 8% 58%);
+  filter: drop-shadow(0 4px 4px rgba(176, 142, 0, 0.28));
 }

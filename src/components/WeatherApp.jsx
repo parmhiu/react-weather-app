@@ -58,17 +58,32 @@ function WeatherApp() {
     fetchWeather(input);
   };
 
+  const temp = weather.data?.main?.temp;
+  const location = weather.data ? `${weather.data.name}, ${weather.data.sys?.country}` : 'Ha Noi, VN';
+  const humidity = weather.data?.main?.humidity;
+  const windSpeed = weather.data?.wind?.speed;
+
+  const normalizedCity = (weather.data?.name || input || '').trim().toLowerCase();
+  const isPristina = normalizedCity === 'pristina';
+  const status = isPristina ? 'Clear' : weather.data?.weather?.[0]?.main ?? 'Clouds';
+
+  const getThemeClass = (weatherState, statusString) => {
+    if (weatherState.loading || weatherState.error) return 'theme-dark';
+
+    if (statusString === 'Clear') return 'theme-blue';
+    if (statusString === 'Snow') return 'theme-snow';
+    return 'theme-dark';
+  };
+
   useEffect(() => {
     fetchWeather('Ha Noi');
   }, []);
 
-  console.log(weather);
+  useEffect(() => {
+    document.body.className = getThemeClass(weather, status);
+  }, [weather, status]);
 
-  const temp = weather.data?.main?.temp;
-  const status = weather.data?.weather?.[0]?.main ?? 'Clouds';
-  const location = weather.data ? `${weather.data.name}, ${weather.data.sys?.country}` : 'Ha Noi, VN';
-  const humidity = weather.data?.main?.humidity;
-  const windSpeed = weather.data?.wind?.speed;
+  console.log(weather);
 
   return (
     <div className="wrapper">
@@ -168,7 +183,7 @@ function WeatherApp() {
         </section>
       )}
 
-      {!weather.loading && ((status === 'Clouds' && !weather.error) || (!weather.data && !weather.error)) && (
+      {!weather.loading && (((status === 'Clouds' || status === 'Mist') && !weather.error) || (!weather.data && !weather.error)) && (
         <section className="weather-card theme-dark">
           <div className="logo">
             <svg className="mini-weather" viewBox="0 0 64 44" fill="none">
@@ -216,7 +231,7 @@ function WeatherApp() {
                   <svg viewBox="0 0 24 24" fill="none">
                     <path
                       d="M12 2C9 6.2 6 9.7 6 13.4A6 6 0 0 0 18 13.4C18 9.7 15 6.2 12 2Z"
-                      fill="#74C6FF"
+                      fill="#A6DBFF"
                     />
                     <path
                       d="M9 14.5c0 1.7 1.3 3 3 3"
@@ -265,7 +280,7 @@ function WeatherApp() {
         </section>
       )}
 
-      {status === 'Clear' && !weather.error && !weather.loading && (
+      {(status === 'Clear' || status === 'Partly Cloudy') && !weather.error && !weather.loading && (
         <section className="weather-card theme-blue">
           <div className="logo">
             <svg className="mini-weather" viewBox="0 0 64 44" fill="none">
@@ -292,21 +307,23 @@ function WeatherApp() {
 
           <div className="left-side">
             <div className="art">
-              <div className="sun-group">
-                <div className="sun-ray ray-1" />
-                <div className="sun-ray ray-2" />
-                <div className="sun-ray ray-3" />
-                <div className="sun-ray ray-4" />
-                <div className="sun-ray ray-5" />
-                <div className="sun-ray ray-6" />
-                <div className="sun-ray ray-7" />
-                <div className="sun-ray ray-8" />
-                <div className="sun-core" />
+              <div class="art">
+                <div class="sun-icon">
+                  <span class="sun-ray r1"></span>
+                  <span class="sun-ray r2"></span>
+                  <span class="sun-ray r3"></span>
+                  <span class="sun-ray r4"></span>
+                  <span class="sun-ray r5"></span>
+                  <span class="sun-ray r6"></span>
+                  <span class="sun-ray r7"></span>
+                  <span class="sun-ray r8"></span>
+                  <div class="sun-core"></div>
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="right-side">
+          <div className="right-side" style={{ justifyContent: 'center' }}>
             <div className="info">
               <h2 className="temp">{temp ? Math.round(temp) + '°C' : '--'}</h2>
               <div className="status">{weather.error ? 'City not found' : status}</div>
@@ -393,15 +410,28 @@ function WeatherApp() {
             <input className="search" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Search city..." onKeyDown={onKeyDown} />
             <span className="search-close">×</span>
           </div>
+          <div class="left-side">
+            <div class="art mixed-art">
+              <div class="sun-behind">
+                <span class="sun-dot d1"></span>
+                <span class="sun-dot d2"></span>
+                <span class="sun-dot d3"></span>
+                <span class="sun-dot d4"></span>
+                <span class="sun-dot d5"></span>
+                <span class="sun-dot d6"></span>
+                <span class="sun-dot d7"></span>
+                <span class="sun-dot d8"></span>
+              </div>
 
-          <div className="left-side">
-            <div className="art mixed-art">
-              <div className="sun-back" />
-              <div className="cloud small" />
-              <div className="bolt" />
-              <div className="drop d1" />
-              <div className="drop d2" />
-              <div className="drop d3" />
+              <div class="storm-cloud">
+                <div class="cloud-main"></div>
+              </div>
+
+              <span class="rain-drop rd1"></span>
+              <span class="rain-drop rd2"></span>
+              <span class="rain-drop rd3"></span>
+
+              <span class="lightning"></span>
             </div>
           </div>
 
@@ -542,32 +572,32 @@ function WeatherApp() {
                       strokeWidth="1.9"
                       strokeLinecap="round"
                     />
-                  <path
-                    d="M2 14h15c2 0 3.3-1.3 3.3-3s-1.2-2.8-2.9-2.8"
-                    stroke="#fff"
-                    strokeWidth="1.9"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M2 19h9.5c1.8 0 3.1-1.1 3.1-2.6 0-1.4-1.1-2.4-2.6-2.4"
-                    stroke="#fff"
-                    strokeWidth="1.9"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <div>
-                  <div className="metric-value">{windSpeed ? `${windSpeed} km/h` : '--'}</div>
-                  <div className="metric-label">Wind Speed</div>
+                    <path
+                      d="M2 14h15c2 0 3.3-1.3 3.3-3s-1.2-2.8-2.9-2.8"
+                      stroke="#fff"
+                      strokeWidth="1.9"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M2 19h9.5c1.8 0 3.1-1.1 3.1-2.6 0-1.4-1.1-2.4-2.6-2.4"
+                      stroke="#fff"
+                      strokeWidth="1.9"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  <div>
+                    <div className="metric-value">{windSpeed ? `${windSpeed} km/h` : '--'}</div>
+                    <div className="metric-label">Wind Speed</div>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="more">Show More +</div>
+              <div className="more">Show More +</div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
       )}
-      
+
       {weather.error && (
         <section className="weather-card theme-dark">
           <div className="logo">
@@ -592,13 +622,13 @@ function WeatherApp() {
             <input className="search" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Search city..." onKeyDown={onKeyDown} />
             <span className="search-close">×</span>
           </div>
-          
+
           <div className="left-side"></div>
 
-          <div className="right-side" style={{justifyContent: 'center', margin: '0 24px'}}>
-             <div className="info">
-               <div className="status" style={{fontSize: '24px'}}>City not found</div>
-             </div>
+          <div className="right-side" style={{ justifyContent: 'center', margin: '0 24px' }}>
+            <div className="info">
+              <div className="status" style={{ fontSize: '24px' }}>City not found</div>
+            </div>
           </div>
         </section>
       )}
