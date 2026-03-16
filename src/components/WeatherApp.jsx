@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import './App.css';
+import '../App.css';
 
 function WeatherApp() {
   const [input, setInput] = useState('Ha Noi');
@@ -62,6 +62,8 @@ function WeatherApp() {
     fetchWeather('Ha Noi');
   }, []);
 
+  console.log(weather);
+
   const temp = weather.data?.main?.temp;
   const status = weather.data?.weather?.[0]?.main ?? 'Clouds';
   const location = weather.data ? `${weather.data.name}, ${weather.data.sys?.country}` : 'Ha Noi, VN';
@@ -70,7 +72,103 @@ function WeatherApp() {
 
   return (
     <div className="wrapper">
-      {((status === 'Clouds' && !weather.error) || (!weather.data && !weather.error)) && (
+      {weather.loading && (
+        <section className="weather-card theme-dark">
+          <div className="logo">
+            <svg className="mini-weather" viewBox="0 0 64 44" fill="none">
+              <circle cx="16" cy="16" r="13" fill="#F4C21C" />
+              <g transform="translate(12,10)">
+                <path
+                  d="M13 25c-5.5 0-10-4-10-9 0-4.7 3.9-8.6 8.9-8.9A10.5 10.5 0 0 1 31.4 8c4 0 7.3 2.5 8.4 6A7.2 7.2 0 0 1 46 21.1C46 24.4 43.2 27 39.7 27H13Z"
+                  fill="white"
+                />
+                <path
+                  d="M30 29 26 37M37 29 33 37"
+                  stroke="#2D3A4C"
+                  strokeWidth="2.7"
+                  strokeLinecap="round"
+                />
+              </g>
+            </svg>
+          </div>
+
+          <input
+            className="search"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={onKeyDown}
+            placeholder="Search city..."
+          />
+
+          <div className="left-side">
+            <div className="art">
+              <div className="skeleton skeleton-art"></div>
+            </div>
+          </div>
+
+          <div className="right-side">
+            <div className="info">
+              <div className="skeleton skeleton-text skeleton-temp"></div>
+              <div className="skeleton skeleton-text skeleton-status"></div>
+              <div className="place">
+                <div className="skeleton skeleton-text skeleton-place"><small className="skeleton skeleton-text"></small></div>
+              </div>
+
+              <div className="metrics">
+                <div className="metric">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 2C9 6.2 6 9.7 6 13.4A6 6 0 0 0 18 13.4C18 9.7 15 6.2 12 2Z"
+                      fill="#74C6FF"
+                    />
+                    <path
+                      d="M9 14.5c0 1.7 1.3 3 3 3"
+                      stroke="#fff"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  <div>
+                    <div className="skeleton skeleton-text skeleton-metric-value"></div>
+                    <div className="skeleton skeleton-text skeleton-metric-label"></div>
+                  </div>
+                </div>
+
+                <div className="metric">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M2 9h10c1.8 0 3-1.2 3-2.8S13.9 3.5 12.4 3.5c-1.1 0-2 .5-2.7 1.4"
+                      stroke="#fff"
+                      strokeWidth="1.9"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M2 14h15c2 0 3.3-1.3 3.3-3s-1.2-2.8-2.9-2.8"
+                      stroke="#fff"
+                      strokeWidth="1.9"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M2 19h9.5c1.8 0 3.1-1.1 3.1-2.6 0-1.4-1.1-2.4-2.6-2.4"
+                      stroke="#fff"
+                      strokeWidth="1.9"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  <div>
+                    <div className="skeleton skeleton-text skeleton-metric-value"></div>
+                    <div className="skeleton skeleton-text skeleton-metric-label"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="skeleton skeleton-text skeleton-more"></div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {!weather.loading && ((status === 'Clouds' && !weather.error) || (!weather.data && !weather.error)) && (
         <section className="weather-card theme-dark">
           <div className="logo">
             <svg className="mini-weather" viewBox="0 0 64 44" fill="none">
@@ -167,7 +265,7 @@ function WeatherApp() {
         </section>
       )}
 
-      {status === 'Clear' && !weather.error && (
+      {status === 'Clear' && !weather.error && !weather.loading && (
         <section className="weather-card theme-blue">
           <div className="logo">
             <svg className="mini-weather" viewBox="0 0 64 44" fill="none">
@@ -271,7 +369,7 @@ function WeatherApp() {
         </section>
       )}
 
-      {['Rain', 'Drizzle', 'Thunderstorm'].includes(status) && !weather.error && (
+      {['Rain', 'Drizzle', 'Thunderstorm'].includes(status) && !weather.error && !weather.loading && (
         <section className="weather-card theme-dark">
           <div className="logo">
             <svg className="mini-weather" viewBox="0 0 64 44" fill="none">
@@ -371,7 +469,7 @@ function WeatherApp() {
       )}
 
       {/* Snow Card */}
-      {status === 'Snow' && !weather.error && (
+      {status === 'Snow' && !weather.error && !weather.loading && (
         <section className="weather-card theme-snow">
           <div className="logo">
             <svg className="mini-weather" viewBox="0 0 64 44" fill="none">

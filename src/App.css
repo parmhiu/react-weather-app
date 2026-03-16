@@ -73,10 +73,10 @@ body {
 .search {
   position: absolute;
   left: 50%;
-  top: 64px;
+  top: 240px;
   transform: translateX(-50%);
-  width: 170px;
-  height: 32px;
+  width: 350px;
+  height: 40px;
   border-radius: 999px;
   border: none;
   outline: none;
@@ -90,9 +90,9 @@ body {
 .search-wrap {
   position: absolute;
   left: 50%;
-  top: 64px;
+  top: 80px;
   transform: translateX(-50%);
-  width: 170px;
+  width: 220px;
   height: 32px;
 }
 
@@ -565,7 +565,7 @@ body {
 
   .search,
   .search-wrap {
-    width: 150px;
+    width: 190px;
   }
 
   .art {
@@ -581,4 +581,75 @@ body {
   .metric-value {
     font-size: 18px;
   }
+}
+
+/* ===== Loading Skeleton ===== */
+
+.skeleton {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 25%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.1) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-text {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  height: 1em;
+}
+
+.skeleton-temp {
+  height: 74px;
+  width: 120px;
+  margin: 0 auto;
+}
+
+.skeleton-status {
+  height: 14px;
+  width: 80px;
+  margin: 10px auto 0;
+}
+
+.skeleton-place {
+  height: 28px;
+  width: 150px;
+  margin: 10px auto 0;
+}
+
+.skeleton-place small {
+  height: 14px;
+  width: 100px;
+  margin-bottom: 4px;
+}
+
+.skeleton-metric-value {
+  height: 21px;
+  width: 50px;
+}
+
+.skeleton-metric-label {
+  height: 11px;
+  width: 60px;
+  margin-top: 3px;
+}
+
+.skeleton-more {
+  height: 12px;
+  width: 70px;
+  margin: 18px auto 0;
+}
+
+.skeleton-art {
+  width: 155px;
+  height: 68px;
+  border-radius: 999px;
+  margin: 0 auto;
 }
